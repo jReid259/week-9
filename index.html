@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+    <hed>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Joseph Reid">
+        <link rel="stylesheet" href="styles.css">
+    </hed>
+    <body>
+        <div id="divContainer">
+            <p id="removeExample">we are gonna remove this tag</p>
+        </div>
+
+        <input type="button" id="killTheChild" value="killTheChild" class="bigText">
+
+        <div id="foodcontainer">
+            <img id='food' src="../ackee.jpg" style="width:45%; height: 45%">
+
+            <input type="button" id="changefood" value="I like doubles better">
+        </div>
+
+        <script>
+            var divContainer = document.querySelector("#divContainer")
+
+            var ptag = document.createElement('p')
+            ptag.innerHTML += "This was created in java script!!!!"
+
+            ptag.setAttribute('class', 'bigText')
+            ptag.setAttribute('style', 'border: 1px solid black')
+
+            divContainer.appendChild(ptag)
+
+            function removeTheChild(p){
+                var nate = document.querySelector('#removeExample')
+                divContainer.removeChild(nate)
+            }
+
+            var killbutton = document.querySelector('#killTheChild')
+            killbutton.addEventListener('click', removeTheChild)
+
+            function iLikeDoubles(){
+                var foodchange= document.querySelector("#food")
+                foodchange.setAttribute("src", "../doubles.jpg")
+            }
+
+            changefood.addEventListener('click', iLikeDoubles)
+        </script>
+    </body>
+</html>
